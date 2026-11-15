@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editor de fotos — __TITULO__</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pri:__PRI__;--acc:__ACC__}
+body{font-family:'Poppins',Arial,sans-serif;background:#F4F1EC;color:#241A33;line-height:1.5}
+header{background:linear-gradient(135deg,#141018,var(--pri) 60%);color:#fff;padding:20px 26px;position:sticky;top:0;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+header .row{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:18px;font-weight:900;letter-spacing:-.3px}
+header p{font-size:12.5px;color:rgba(255,255,255,.75)}
+.spacer{flex:1}
+.prog{background:rgba(255,255,255,.14);border-radius:30px;padding:7px 16px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.btn{border:none;border-radius:50px;padding:12px 22px;font-family:inherit;font-size:13.5px;font-weight:900;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn-o{background:var(--acc);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn-g{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+main{max-width:1400px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 520px;gap:24px;align-items:start}
+@media(max-width:1080px){main{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid #E6E0D8;border-radius:20px;padding:22px}
+.panel h2{font-size:15px;font-weight:900;color:var(--pri);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.panel .hint{font-size:12.5px;color:#8C8499;margin-bottom:16px}
+.group-title{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:13px;font-weight:900;color:var(--pri);text-transform:uppercase;letter-spacing:1.2px}
+.group-title::after{content:'';flex:1;height:1px;background:#E6E0D8}
+.group-title:first-of-type{margin-top:0}
+.slot{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:14px;border:1.5px solid #E6E0D8;border-radius:16px;margin-bottom:12px;background:#FFFDF9;transition:.18s}
+.slot.filled{border-color:#1E9E6A;background:#F6FDF9}
+.slot.drag{border-color:var(--acc);background:#FFF6EE;transform:scale(1.01)}
+.drop{position:relative;width:112px;height:112px;border-radius:12px;border:2px dashed #D8CEC0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;text-align:center}
+.drop span{font-size:9.5px;font-weight:800;color:#A79E92;line-height:1.3;padding:0 6px}
+.drop .plus{font-size:24px;color:#C9BFB1;line-height:1}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot.vid .drop{border-style:solid;border-color:#E4E0F0;background:#F8F6FF;cursor:default}
+.num{display:inline-block;background:var(--pri);color:#fff;font-size:10px;font-weight:900;padding:3px 9px;border-radius:20px;margin-right:8px}
+.num.v{background:var(--acc)}
+.slot-b h3{display:inline;font-size:14px;font-weight:800;color:#241A33}
+.slot-b .where{font-size:11.5px;color:#8C8499;margin:5px 0 9px}
+.slot-b .where b{color:var(--acc)}
+.urlrow{display:flex;gap:7px}
+.urlrow input{flex:1;min-width:0;border:1.5px solid #E6E0D8;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:12px;background:#fff}
+.urlrow input:focus{outline:none;border-color:var(--pri)}
+.mini{border:none;font-family:inherit;font-size:11px;font-weight:800;padding:0 12px;border-radius:10px;cursor:pointer;background:#FDECEC;color:#E24545}
+.badge-ok{font-size:10.5px;font-weight:800;color:#1E9E6A;margin-top:7px;display:block}
+.side{position:sticky;top:100px}
+.prevhead{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{border:1.5px solid #E6E0D8;background:#fff;color:#5F5670;font-family:inherit;font-size:12px;font-weight:800;padding:8px 15px;border-radius:30px;cursor:pointer}
+.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.frame{background:#EAE4DA;border-radius:16px;padding:14px;display:flex;justify-content:center}
+iframe{border:none;background:#fff;border-radius:12px;width:100%;height:640px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+iframe.mob{width:420px;max-width:100%}
+.meter{margin-top:14px;font-size:11.5px;color:#8C8499;font-weight:600;text-align:center}
+.warn{margin-top:10px;background:#FFF4E5;border:1px solid #F5D7AE;color:#8a5a12;font-size:11.5px;font-weight:600;border-radius:12px;padding:10px 12px;display:none}
+.steps{background:#F3F0FA;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:12px;color:var(--pri);line-height:1.7}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120%);background:#241A33;color:#fff;padding:13px 26px;border-radius:40px;font-size:13px;font-weight:800;z-index:99;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0)}
+textarea#tpl{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="row">
+    <div>
+      <h1>Editor de fotos — __TITULO__</h1>
+      <p>Arrastra cada foto a su casilla o pega la URL. El preview se actualiza solo.</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="prog" id="prog">0 / 0</div>
+    <button class="btn btn-g" id="btnCopy">Copiar código</button>
+    <button class="btn btn-o" id="btnDl">Descargar landing final</button>
+  </div>
+</header>
+
+<main>
+  <div class="panel">
+    <h2>Tus fotos y videos</h2>
+    <div class="hint">Arrastra la imagen desde tu carpeta, haz clic para buscarla, o pega la URL (Shopify → Configuración → Archivos). Los videos van solo por URL (.mp4). Lo que dejes vacío se queda con el placeholder de color.</div>
+    <div id="slots"></div>
+  </div>
+
+  <div class="side">
+    <div class="panel">
+      <div class="prevhead">
+        <h2 style="margin:0">Preview en vivo</h2>
+        <div class="spacer"></div>
+        <button class="tab on" data-view="mob">Móvil</button>
+        <button class="tab" data-view="desk">Escritorio</button>
+      </div>
+      <div class="frame"><iframe id="prev" class="mob"></iframe></div>
+      <div class="meter" id="meter">Peso del HTML: —</div>
+      <div class="warn" id="warn">Pesa bastante porque las fotos van incrustadas. Conviene subirlas a tu tienda y pegar aquí las URLs.</div>
+      <div class="steps">
+        <b>Cuando termines:</b><br>
+        1. Clic en <b>Descargar landing final</b> (o <b>Copiar código</b>)<br>
+        2. En tu page builder: elemento <b>HTML / Liquid</b> → pegar → Guardar
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<textarea id="tpl">__TEMPLATE__</textarea>
+
+<script>
+/* SLOTS: [{g:'título de grupo (opcional)', k:'TOKEN', t:'nombre', w:'dónde aparece', v:1 si es video}] */
+var SLOTS = __SLOTS__;
+/* FALLBACK: {TOKEN:'url placeholder'} */
+var FALLBACK = __FALLBACK__;
+
+var TPL=document.getElementById('tpl').value, data={};
+try{ data=JSON.parse(localStorage.getItem('lpro_'+location.pathname)||'{}'); }catch(e){ data={}; }
+
+var cont=document.getElementById('slots'), i=0;
+SLOTS.forEach(function(s){
+  if(s.g){var g=document.createElement('div');g.className='group-title';g.textContent=s.g;cont.appendChild(g);}
+  i++;
+  var d=document.createElement('div');d.className='slot'+(s.v?' vid':'');d.id='slot_'+s.k;
+  d.innerHTML=
+    '<div class="drop" id="drop_'+s.k+'">'+(s.v?'<div class="plus">▶</div><span>Solo URL</span>':'<div class="plus">+</div><span>Arrastra<br>o haz clic</span>')+
+      '<img id="thumb_'+s.k+'" style="display:none"></div>'+
+    '<div class="slot-b">'+
+      '<div><span class="num'+(s.v?' v':'')+'">'+i+'</span><h3>'+s.t+'</h3></div>'+
+      '<div class="where">'+s.w+'</div>'+
+      '<div class="urlrow"><input type="text" id="url_'+s.k+'" placeholder="'+(s.v?'https://…/video.mp4':'…o pega aquí la URL de la imagen')+'">'+
+      '<button class="mini" id="del_'+s.k+'">Quitar</button></div>'+
+      '<span class="badge-ok" id="ok_'+s.k+'" style="display:none">Lista</span>'+
+    '</div>'+
+    '<input type="file" accept="image/*" id="file_'+s.k+'" style="display:none">';
+  cont.appendChild(d);
+});
+
+SLOTS.forEach(function(s){
+  var k=s.k, slot=document.getElementById('slot_'+k), drop=document.getElementById('drop_'+k),
+      file=document.getElementById('file_'+k), url=document.getElementById('url_'+k);
+  if(!s.v){
+    drop.addEventListener('click',function(){file.click()});
+    file.addEventListener('change',function(){ if(file.files[0]) readImg(file.files[0],k); });
+    ['dragenter','dragover'].forEach(function(ev){slot.addEventListener(ev,function(e){e.preventDefault();slot.classList.add('drag')})});
+    ['dragleave','drop'].forEach(function(ev){slot.addEventListener(ev,function(e){e.preventDefault();slot.classList.remove('drag')})});
+    slot.addEventListener('drop',function(e){
+      var f=e.dataTransfer.files[0];
+      if(f&&f.type.indexOf('image')===0) readImg(f,k);
+      else{var t=e.dataTransfer.getData('text'); if(t&&t.indexOf('http')===0) setVal(k,t.trim());}
+    });
+  }
+  url.addEventListener('input',function(){var v=url.value.trim(); v?setVal(k,v,true):clearVal(k,true)});
+  document.getElementById('del_'+k).addEventListener('click',function(){clearVal(k)});
+});
+
+function readImg(f,k){
+  var fr=new FileReader();
+  fr.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var MAX=1100, w=img.width, h=img.height;
+      if(w>MAX||h>MAX){var r=Math.min(MAX/w,MAX/h);w=Math.round(w*r);h=Math.round(h*r);}
+      var c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      var png=/png/i.test(f.type);
+      setVal(k, png?c.toDataURL('image/png'):c.toDataURL('image/jpeg',0.82));
+    };
+    img.src=fr.result;
+  };
+  fr.readAsDataURL(f);
+}
+function setVal(k,src,fromUrl){
+  data[k]=src;
+  var th=document.getElementById('thumb_'+k);
+  if(!/^VID/.test(k)){th.src=src;th.style.display='block';}
+  document.getElementById('slot_'+k).classList.add('filled');
+  document.getElementById('ok_'+k).style.display='block';
+  if(!fromUrl&&src.indexOf('data:')!==0)document.getElementById('url_'+k).value=src;
+  save();render();
+}
+function clearVal(k,keepInput){
+  delete data[k];
+  var th=document.getElementById('thumb_'+k);th.removeAttribute('src');th.style.display='none';
+  document.getElementById('slot_'+k).classList.remove('filled');
+  document.getElementById('ok_'+k).style.display='none';
+  if(!keepInput)document.getElementById('url_'+k).value='';
+  save();render();
+}
+function save(){
+  try{localStorage.setItem('lpro_'+location.pathname,JSON.stringify(data))}
+  catch(e){toast('Muchas fotos incrustadas: no se pudo autoguardar')}
+}
+function build(){
+  var out=TPL;
+  SLOTS.forEach(function(s){
+    var v=data[s.k]||FALLBACK[s.k]||'';
+    out=out.split('{{'+s.k+'}}').join(v);
+  });
+  return out;
+}
+var tmr;
+function render(){
+  clearTimeout(tmr);
+  tmr=setTimeout(function(){
+    var html=build();
+    document.getElementById('prev').srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body>'+html+'</body></html>';
+    var kb=Math.round(html.length/1024);
+    document.getElementById('meter').textContent='Peso del HTML: '+(kb>1024?(kb/1024).toFixed(2)+' MB':kb+' KB');
+    document.getElementById('warn').style.display=kb>1500?'block':'none';
+    var c=0;SLOTS.forEach(function(s){if(data[s.k])c++});
+    document.getElementById('prog').textContent=c+' / '+SLOTS.length;
+  },220);
+}
+SLOTS.forEach(function(s){
+  var k=s.k; if(!data[k])return;
+  var th=document.getElementById('thumb_'+k);
+  if(!/^VID/.test(k)){th.src=data[k];th.style.display='block';}
+  document.getElementById('slot_'+k).classList.add('filled');
+  document.getElementById('ok_'+k).style.display='block';
+  if(data[k].indexOf('data:')!==0)document.getElementById('url_'+k).value=data[k];
+});
+render();
+
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');
+    document.getElementById('prev').className=(t.dataset.view==='mob')?'mob':'';
+  });
+});
+document.getElementById('btnDl').addEventListener('click',function(){
+  var blob=new Blob([build()],{type:'text/html;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='landing-FINAL.html';
+  document.body.appendChild(a);a.click();a.remove();
+  toast('Descargado: landing-FINAL.html');
+});
+document.getElementById('btnCopy').addEventListener('click',function(){
+  var txt=build();
+  function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('Código copiado')}catch(e){toast('Copia desde el archivo descargado')}ta.remove();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('Código copiado')},fb)}else fb();
+});
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+</script>
+</body>
+</html>
