@@ -1,0 +1,1061 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+.spp{
+  --bg:#FAF7F0;--bg2:#F2ECDF;--card:#FFFFFF;
+  --pri:#1F3A2B;--pri-d:#142A1E;--pri-x:#0B1A12;--pri-l:#3E6B50;--pri-soft:#E7EEE5;
+  --acc:#C9A15F;--acc-l:#E3C68E;--acc-ink:#14261B;
+  --ink:#1B2A21;--ink2:#4F5D54;--ink3:#7F8A82;
+  --ok:#2E9B62;--bad:#D9483B;--line:#E6DECB;
+}
+.spp *{margin:0;padding:0;box-sizing:border-box}
+.spp{font-family:'Poppins',-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-size:15px}
+.spp img{max-width:100%;height:auto;display:block}
+.spp a{text-decoration:none;color:inherit}
+.spp button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.spp .spp-wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.spp section{padding:60px 0}
+.spp h1,.spp h2,.spp h3{color:var(--pri-d)}
+.spp h2{font-size:31px;font-weight:900;line-height:1.18;letter-spacing:-.6px}
+.spp .spp-c{text-align:center}
+.spp .spp-kick{font-size:12px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--acc);margin-bottom:9px}
+.spp .spp-lead{font-size:15px;color:var(--ink2);max-width:660px;margin:13px auto 0}
+.spp .spp-hl{color:var(--acc)}
+.spp .spp-dark{background:radial-gradient(120% 90% at 50% 0%,var(--pri) 0%,var(--pri-d) 55%,var(--pri-x) 100%);color:rgba(255,255,255,.8)}
+.spp .spp-dark h2,.spp .spp-dark h3{color:#fff}
+.spp .spp-dark .spp-lead{color:rgba(255,255,255,.75)}
+.spp .spp-alt{background:var(--bg2)}
+
+/* ---------- Botones ---------- */
+.spp .spp-cta{display:block;width:100%;max-width:520px;margin:0 auto;text-align:center;background:linear-gradient(135deg,var(--acc),var(--acc-l));color:var(--acc-ink);font-size:17px;font-weight:900;letter-spacing:.5px;padding:18px 22px;border-radius:60px;text-transform:uppercase;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(201,161,95,.35);animation:spp-pulse 2.6s ease-in-out infinite}
+.spp .spp-cta::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:spp-shine 3s ease-in-out infinite}
+.spp .spp-cta small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.3px;text-transform:none;opacity:.8;margin-top:2px}
+.spp .spp-cta.spp-alt-btn{background:linear-gradient(135deg,var(--pri),var(--pri-l));color:#fff;box-shadow:0 12px 28px rgba(31,58,43,.3);animation:none}
+.spp .spp-micro{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:10px;font-weight:600}
+.spp .spp-dark .spp-micro{color:rgba(255,255,255,.7)}
+@keyframes spp-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes spp-shine{0%,40%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+
+/* ---------- Revelado ---------- */
+.spp .spp-rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.spp .spp-rv.spp-on{opacity:1;transform:none}
+
+/* ---------- Barra superior ---------- */
+.spp .spp-top{background:var(--pri-x);color:#fff;font-size:12px;font-weight:700;letter-spacing:.3px;overflow:hidden;white-space:nowrap}
+.spp .spp-top-in{display:flex;justify-content:center;gap:28px;padding:9px 12px}
+.spp .spp-top b{color:var(--acc-l)}
+
+/* ---------- Hero ---------- */
+.spp .spp-hero{padding:22px 0 40px}
+.spp .spp-hgrid{display:grid;grid-template-columns:1.05fr 1fr;column-gap:46px;row-gap:14px;grid-template-areas:"img head" "img buy" "img rest" "thumbs rest";align-items:start}
+.spp .spp-ha-img{grid-area:img}
+.spp .spp-ha-thumbs{grid-area:thumbs}
+.spp .spp-ha-head{grid-area:head}
+.spp .spp-ha-rest{grid-area:rest}
+.spp .spp-ha-buy{grid-area:buy}
+.spp .spp-main{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1/1;background:var(--pri)}
+.spp .spp-main img{width:100%;height:100%;object-fit:cover}
+.spp .spp-tag{position:absolute;padding:6px 12px;border-radius:30px;font-size:11.5px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.spp .spp-tag.t1{top:12px;left:12px;background:var(--acc);color:var(--acc-ink)}
+.spp .spp-tag.t2{bottom:12px;right:12px;background:#fff;color:var(--pri-d)}
+.spp .spp-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.spp .spp-thumbs button{border-radius:12px;overflow:hidden;border:2.5px solid transparent;aspect-ratio:1;background:var(--pri-soft);padding:0}
+.spp .spp-thumbs button.spp-on{border-color:var(--pri)}
+.spp .spp-thumbs img{width:100%;height:100%;object-fit:cover}
+.spp .spp-brand{font-size:12.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--pri-l)}
+.spp .spp-brand b{color:var(--acc)}
+.spp h1{font-size:38px;font-weight:900;line-height:1.12;letter-spacing:-.8px;margin:6px 0 10px}
+.spp .spp-stars{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);font-weight:600}
+.spp .spp-st{color:#E3A92B;letter-spacing:1px;font-size:15px}
+.spp .spp-bul{list-style:none;display:grid;gap:9px}
+.spp .spp-bul li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:500}
+.spp .spp-bul li::before{content:'✓';flex:0 0 22px;height:22px;border-radius:50%;background:var(--pri);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.spp .spp-bul b{color:var(--pri-d)}
+.spp .spp-price{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.spp .spp-now{font-size:32px;font-weight:900;color:var(--pri-d);letter-spacing:-.5px}
+.spp .spp-was{font-size:17px;color:var(--ink3);text-decoration:line-through;font-weight:600}
+.spp .spp-off{background:var(--bad);color:#fff;font-size:12px;font-weight:900;padding:5px 10px;border-radius:20px}
+.spp .spp-trust{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;font-weight:700;color:var(--pri-l)}
+
+/* ---------- Sellos ---------- */
+.spp .spp-seals{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.spp .spp-seal-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;text-align:center}
+.spp .spp-seal svg{width:42px;height:42px;margin:0 auto 7px;display:block}
+.spp .spp-seal b{display:block;font-size:13px;font-weight:800;color:var(--pri-d);line-height:1.25}
+.spp .spp-seal span{font-size:11.5px;color:var(--ink3)}
+
+/* ---------- Marquee ---------- */
+.spp .spp-mq{overflow:hidden;background:var(--acc);color:var(--acc-ink);padding:13px 0}
+.spp .spp-mq-track{display:flex;width:max-content;animation:spp-mq 34s linear infinite}
+.spp .spp-mq-track span{padding:0 22px;white-space:nowrap;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;font-size:13px}
+.spp .spp-mq-track span::before{content:'🐾';margin-right:22px}
+@keyframes spp-mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ---------- Problema ---------- */
+.spp .spp-pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.spp .spp-pcard{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:var(--pri-d)}
+.spp .spp-pcard img{width:100%;height:100%;object-fit:cover}
+.spp .spp-pcard div{position:absolute;left:0;right:0;bottom:0;padding:16px 14px;background:linear-gradient(0deg,rgba(11,26,18,.96) 25%,transparent)}
+.spp .spp-pcard b{display:block;color:#fff;font-size:15px;font-weight:800;line-height:1.25}
+.spp .spp-pcard span{font-size:12.5px;color:rgba(255,255,255,.75);line-height:1.4;display:block;margin-top:4px}
+.spp .spp-pcard i{position:absolute;top:12px;left:12px;background:var(--bad);color:#fff;font-style:normal;font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px}
+.spp .spp-pnote{max-width:720px;margin:30px auto 0;text-align:center;font-size:15.5px;color:rgba(255,255,255,.85)}
+.spp .spp-pnote b{color:var(--acc-l)}
+
+/* ---------- Mecanismo: slider ---------- */
+.spp .spp-mgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;margin-top:36px}
+.spp .spp-ba{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:var(--pri-d);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.spp .spp-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.spp .spp-ba .spp-after{clip-path:inset(0 0 0 50%)}
+.spp .spp-ba-h{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.45);pointer-events:none}
+.spp .spp-ba-h::after{content:'⟷';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.spp .spp-ba-t{position:absolute;top:12px;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;pointer-events:none}
+.spp .spp-ba-t.l{left:12px;background:rgba(0,0,0,.7);color:#fff}
+.spp .spp-ba-t.r{right:12px;background:var(--acc);color:var(--acc-ink)}
+.spp .spp-ba-cap{font-size:12px;color:rgba(255,255,255,.6);text-align:center;margin-top:10px}
+.spp .spp-acts{display:grid;gap:14px}
+.spp .spp-act{display:flex;gap:15px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:17px 16px}
+.spp .spp-act-n{flex:0 0 46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc-l));color:var(--acc-ink);display:flex;align-items:center;justify-content:center}
+.spp .spp-act-n svg{width:24px;height:24px}
+.spp .spp-act h3{font-size:16.5px;font-weight:800;margin-bottom:3px}
+.spp .spp-act p{font-size:13.5px;color:rgba(255,255,255,.75)}
+
+/* ---------- Pasos + barras ---------- */
+.spp .spp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.spp .spp-step{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.spp .spp-step-img{position:relative;aspect-ratio:4/3;background:var(--pri-soft)}
+.spp .spp-step-img img{width:100%;height:100%;object-fit:cover}
+.spp .spp-step-img i{position:absolute;top:12px;left:12px;width:36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 0 4px rgba(255,255,255,.7)}
+.spp .spp-step div.spp-step-b{padding:16px 17px 19px}
+.spp .spp-step h3{font-size:16.5px;font-weight:800;margin-bottom:4px}
+.spp .spp-step p{font-size:13.5px;color:var(--ink2)}
+.spp .spp-race{max-width:700px;margin:40px auto 30px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px}
+.spp .spp-race h3{font-size:17px;font-weight:800;text-align:center;margin-bottom:18px}
+.spp .spp-rrow{margin-bottom:16px}
+.spp .spp-rrow:last-child{margin-bottom:0}
+.spp .spp-rlab{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.spp .spp-rlab span{color:var(--ink2);font-weight:600}
+.spp .spp-pb{height:14px;background:rgba(0,0,0,.06);border-radius:10px;overflow:hidden}
+.spp .spp-pb i{display:block;height:100%;width:100%;border-radius:10px;transform:scaleX(0);transform-origin:left center;transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.spp .spp-pb.spp-on i{transform:scaleX(var(--w))}
+.spp .spp-pb.bad i{background:linear-gradient(90deg,#B9B2A4,#958E80)}
+.spp .spp-pb.good i{background:linear-gradient(90deg,var(--pri),var(--pri-l))}
+.spp .spp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;text-align:center}
+.spp .spp-stats b{display:block;font-size:28px;font-weight:900;color:var(--pri);letter-spacing:-.5px;line-height:1.1}
+.spp .spp-stats div>span{font-size:12px;color:var(--ink2);font-weight:600}
+
+/* ---------- Videos ---------- */
+.spp .spp-vrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.spp .spp-vid{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:9/16;background:var(--pri-d);cursor:pointer}
+.spp .spp-vid img,.spp .spp-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.spp .spp-vid .spp-cap{position:absolute;left:0;right:0;bottom:0;padding:18px 13px 14px;background:linear-gradient(0deg,rgba(11,26,18,.92),transparent);color:#fff;font-size:12.5px;font-weight:700;line-height:1.35}
+.spp .spp-vid .spp-snd{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:20px}
+
+/* ---------- Dosis por peso ---------- */
+.spp .spp-dose{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.spp .spp-dcard{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px 14px 18px;text-align:center}
+.spp .spp-dcard svg{height:46px;width:auto;margin:0 auto 10px;display:block;color:var(--pri)}
+.spp .spp-dcard h3{font-size:15px;font-weight:800}
+.spp .spp-dcard .kg{font-size:12px;color:var(--ink3);font-weight:600}
+.spp .spp-dcard .n{font-size:24px;font-weight:900;color:var(--pri);margin-top:8px;line-height:1.1}
+.spp .spp-dcard .n small{display:block;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.spp .spp-yield{max-width:720px;margin:24px auto 0;background:var(--pri-soft);border-radius:18px;padding:16px 20px;display:flex;gap:14px;align-items:center;font-size:14px;color:var(--pri-d)}
+.spp .spp-yield b{font-weight:800}
+.spp .spp-yield svg{flex:0 0 38px;height:38px}
+
+/* ---------- Mascotas ---------- */
+.spp .spp-pets{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.spp .spp-pet{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.spp .spp-pet-img{aspect-ratio:1;background:var(--pri-soft)}
+.spp .spp-pet-img img{width:100%;height:100%;object-fit:cover}
+.spp .spp-pet div.b{padding:13px 14px 16px}
+.spp .spp-pet h3{font-size:15px;font-weight:800}
+.spp .spp-pet p{font-size:12.5px;color:var(--ink2);line-height:1.45;margin-top:3px}
+.spp .spp-pup{max-width:720px;margin:20px auto 30px;text-align:center;font-size:13px;color:var(--ink2)}
+.spp .spp-pup b{color:var(--pri-d)}
+
+/* ---------- Paquetes ---------- */
+.spp .spp-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;align-items:stretch}
+.spp .spp-pack{position:relative;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px 18px 20px;display:flex;flex-direction:column;text-align:center;cursor:pointer;transition:border-color .25s,transform .25s}
+.spp .spp-pack:hover{transform:translateY(-3px)}
+.spp .spp-pack.spp-best{border-color:var(--acc);background:linear-gradient(180deg,#FFF9EC,#fff 45%);box-shadow:0 18px 40px rgba(201,161,95,.25)}
+.spp .spp-pack.spp-sel{border-color:var(--pri);box-shadow:0 0 0 3px rgba(31,58,43,.15)}
+.spp .spp-pack.spp-best.spp-sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(201,161,95,.35),0 18px 40px rgba(201,161,95,.25)}
+.spp .spp-ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:6px 16px;border-radius:30px;white-space:nowrap}
+.spp .spp-pack-img{aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--pri-soft);margin-bottom:14px}
+.spp .spp-pack-img img{width:100%;height:100%;object-fit:cover}
+.spp .spp-pack h3{font-size:18px;font-weight:900}
+.spp .spp-pack .sub{font-size:12.5px;color:var(--ink2);margin-bottom:12px}
+.spp .spp-pack .was{font-size:14px;color:var(--ink3);text-decoration:line-through;font-weight:600}
+.spp .spp-pack .now{font-size:30px;font-weight:900;color:var(--pri-d);letter-spacing:-.5px;line-height:1.1}
+.spp .spp-pack .per{font-size:12.5px;color:var(--ink2);font-weight:600;margin-top:2px}
+.spp .spp-pack .save{display:inline-block;margin:10px auto 12px;background:#FDECEA;color:var(--bad);font-size:12px;font-weight:900;padding:5px 12px;border-radius:20px}
+.spp .spp-pack ul{list-style:none;text-align:left;font-size:13px;display:grid;gap:6px;margin-bottom:16px}
+.spp .spp-pack ul li::before{content:'✓ ';color:var(--ok);font-weight:900}
+.spp .spp-pack .spp-cta{margin-top:auto;font-size:15px;padding:15px 14px;animation:none}
+.spp .spp-pack.spp-best .spp-cta{animation:spp-pulse 2.6s ease-in-out infinite}
+.spp .spp-scar{max-width:560px;margin:30px auto 0}
+.spp .spp-scar p{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:7px;gap:10px}
+.spp .spp-scar p span{color:var(--bad)}
+.spp .spp-stk{height:10px;background:#EDE5D6;border-radius:8px;overflow:hidden}
+.spp .spp-stk i{display:block;height:100%;width:100%;transform:scaleX(.83);transform-origin:left;background:linear-gradient(90deg,var(--bad),#F07B6E)}
+
+/* ---------- Reseñas ---------- */
+.spp .spp-rsum{display:flex;gap:30px;align-items:center;justify-content:center;flex-wrap:wrap;margin:30px auto 0;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.spp .spp-rbig{text-align:center}
+.spp .spp-rbig b{display:block;font-size:46px;font-weight:900;color:var(--pri-d);line-height:1}
+.spp .spp-rbig span{font-size:12px;color:var(--ink2)}
+.spp .spp-rbars{flex:1;min-width:220px;display:grid;gap:5px}
+.spp .spp-rbars div{display:grid;grid-template-columns:22px 1fr 38px;gap:8px;align-items:center;font-size:12px;font-weight:700;color:var(--ink2)}
+.spp .spp-rbars .spp-pb{height:8px}
+.spp .spp-rbars .spp-pb i{background:#E3A92B}
+.spp .spp-revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.spp .spp-rev{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.spp .spp-rev-img{height:180px;background:var(--pri-soft)}
+.spp .spp-rev-img img{width:100%;height:100%;object-fit:cover}
+.spp .spp-rev-b{padding:15px 16px 18px}
+.spp .spp-who{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.spp .spp-av{flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--pri-l));color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.spp .spp-who b{display:block;font-size:14px;color:var(--pri-d);line-height:1.2}
+.spp .spp-who span{font-size:11.5px;color:var(--ink3)}
+.spp .spp-rev p{font-size:13.5px;color:var(--ink2);font-style:italic;margin-top:6px}
+.spp .spp-ver{font-size:11px;font-weight:800;color:var(--ok);margin-top:10px;display:block}
+
+/* ---------- Comparativa ---------- */
+.spp .spp-vs{max-width:780px;margin:34px auto 0;background:#ECE7DC;border-radius:26px;padding:12px;display:grid;grid-template-columns:1fr 1fr}
+.spp .spp-vs-col{padding:20px 14px 22px;text-align:center}
+.spp .spp-vs-col.win{background:#fff;border-radius:20px;box-shadow:0 12px 34px rgba(20,42,30,.12)}
+.spp .spp-vs-im{width:110px;height:110px;margin:0 auto 10px;border-radius:50%;overflow:hidden;background:var(--pri-soft)}
+.spp .spp-vs-im img{width:100%;height:100%;object-fit:cover}
+.spp .spp-vs-col.lose .spp-vs-im img{filter:grayscale(1);opacity:.6}
+.spp .spp-vs-col h3{font-size:16px;font-weight:900;margin-bottom:8px}
+.spp .spp-vs-col.lose h3{color:#7C786F}
+.spp .spp-vs-r{padding:13px 4px;border-top:1px solid #E7E2D8;min-height:92px}
+.spp .spp-vs-ic{width:26px;height:26px;border-radius:50%;margin:0 auto 7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff}
+.spp .win .spp-vs-ic{background:var(--ok)}
+.spp .lose .spp-vs-ic{background:#B5AFA4}
+.spp .spp-vs-t{font-size:12.5px;font-weight:700;color:#2C3A31;line-height:1.4}
+.spp .lose .spp-vs-t{color:#8A857B;font-weight:600}
+
+/* ---------- Garantía y seguridad ---------- */
+.spp .spp-gwrap{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;max-width:900px;margin:0 auto}
+.spp .spp-seal-big{width:170px;height:170px}
+.spp .spp-safe{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.spp .spp-safe div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 13px;font-size:13px;color:rgba(255,255,255,.85)}
+.spp .spp-safe b{display:block;color:var(--acc-l);font-size:13.5px}
+
+/* ---------- FAQ ---------- */
+.spp .spp-faq{max-width:760px;margin:30px auto 0;display:grid;gap:10px}
+.spp .spp-faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 18px}
+.spp .spp-faq summary{list-style:none;cursor:pointer;padding:17px 30px 17px 0;font-weight:800;font-size:15px;color:var(--pri-d);position:relative}
+.spp .spp-faq summary::-webkit-details-marker{display:none}
+.spp .spp-faq summary::after{content:'+';position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:22px;color:var(--acc);font-weight:700}
+.spp .spp-faq details[open] summary::after{content:'–'}
+.spp .spp-faq details p{padding:0 0 17px;font-size:14px;color:var(--ink2)}
+
+/* ---------- Cierre ---------- */
+.spp .spp-final{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.spp .spp-final-img{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--pri-d);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.spp .spp-final-img img{width:100%;height:100%;object-fit:cover}
+.spp .spp-clock{display:flex;gap:10px;margin:18px 0 18px}
+.spp .spp-clock div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 0;width:76px;text-align:center}
+.spp .spp-clock b{display:block;font-size:28px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}
+.spp .spp-clock span{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.6)}
+.spp .spp-final .spp-now{color:#fff}
+.spp .spp-final .spp-was{color:rgba(255,255,255,.55)}
+.spp .spp-final .spp-cta{margin:0}
+.spp .spp-pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.spp .spp-pay span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:6px 12px;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.85)}
+.spp .spp-legal{background:var(--pri-x);color:rgba(255,255,255,.55);font-size:11.5px;line-height:1.6;padding:24px 0 96px;text-align:center}
+.spp .spp-legal p{max-width:820px;margin:0 auto}
+
+/* ---------- Releasit (oculto) ---------- */
+.spp .spp-cod{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+
+/* ---------- Sticky ---------- */
+.spp-sticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid #E6DECB;padding:10px 14px;display:flex;align-items:center;gap:14px;justify-content:center;transform:translateY(120%);transition:transform .35s ease;font-family:'Poppins',-apple-system,Segoe UI,Arial,sans-serif;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+.spp-sticky.spp-show{transform:translateY(0)}
+.spp-sticky .spp-s-info{line-height:1.2}
+.spp-sticky .spp-s-info b{display:block;font-size:13px;color:#142A1E;font-weight:800}
+.spp-sticky .spp-s-info span{font-size:17px;font-weight:900;color:#142A1E}
+.spp-sticky .spp-s-info s{font-size:12px;color:#7F8A82;margin-left:5px}
+.spp-sticky button{font-family:inherit;border:none;cursor:pointer;background:linear-gradient(135deg,#C9A15F,#E3C68E);color:#14261B;font-weight:900;font-size:14px;letter-spacing:.4px;text-transform:uppercase;padding:14px 24px;border-radius:50px;box-shadow:0 8px 20px rgba(201,161,95,.35);white-space:nowrap}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1000px){
+  .spp .spp-pgrid,.spp .spp-dose,.spp .spp-pets{grid-template-columns:repeat(2,1fr)}
+  .spp .spp-vrow{grid-template-columns:repeat(2,1fr)}
+  .spp .spp-seal-row{grid-template-columns:repeat(3,1fr);row-gap:20px}
+}
+@media(max-width:900px){
+  .spp .spp-hgrid{grid-template-columns:1fr;grid-template-areas:"head" "img" "buy" "thumbs" "rest"}
+  .spp .spp-mgrid,.spp .spp-final{grid-template-columns:1fr;gap:28px}
+  .spp .spp-steps,.spp .spp-packs,.spp .spp-revs{grid-template-columns:1fr}
+  .spp .spp-packs{max-width:440px;margin-left:auto;margin-right:auto;gap:26px}
+  .spp .spp-pack.spp-best{order:-1}
+  .spp .spp-revs{max-width:480px;margin-left:auto;margin-right:auto}
+  .spp .spp-steps{max-width:480px;margin-left:auto;margin-right:auto}
+  .spp .spp-gwrap{grid-template-columns:1fr;text-align:center}
+  .spp .spp-seal-big{margin:0 auto}
+  .spp .spp-final-img{max-width:380px;margin:0 auto;width:100%;aspect-ratio:1}
+}
+@media(max-width:560px){
+  .spp{font-size:14.5px}
+  .spp section{padding:46px 0}
+  .spp h1{font-size:26px;margin:4px 0 6px}
+  .spp h2{font-size:25px}
+  .spp .spp-hero{padding:14px 0 30px}
+  .spp .spp-hgrid{row-gap:12px}
+  .spp .spp-main{aspect-ratio:5/4}
+  .spp .spp-now{font-size:28px}
+  .spp .spp-price{margin-bottom:10px}
+  .spp .spp-top-in{justify-content:flex-start;animation:spp-mq 22s linear infinite;width:max-content}
+  .spp .spp-seal-row{grid-template-columns:repeat(2,1fr)}
+  .spp .spp-seal:last-child{grid-column:1/-1}
+  .spp .spp-pgrid{gap:10px}
+  .spp .spp-pcard b{font-size:13.5px}
+  .spp .spp-pcard span{font-size:11.5px}
+  .spp .spp-vrow{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;margin-left:-18px;margin-right:-18px;padding:0 18px 6px;scrollbar-width:none}
+  .spp .spp-vrow::-webkit-scrollbar{display:none}
+  .spp .spp-vid{flex:0 0 66%;scroll-snap-align:center}
+  .spp .spp-dose,.spp .spp-pets{gap:10px}
+  .spp .spp-dcard{padding:16px 10px}
+  .spp .spp-pet div.b{padding:11px 11px 13px}
+  .spp .spp-pet p{font-size:11.5px}
+  .spp .spp-stats b{font-size:22px}
+  .spp .spp-step{display:grid;grid-template-columns:38% 1fr}
+  .spp .spp-step-img{aspect-ratio:auto;min-height:130px}
+  .spp .spp-step-img img{position:absolute;inset:0}
+  .spp .spp-step-img i{width:30px;height:30px;font-size:14px;top:8px;left:8px}
+  .spp .spp-step div.spp-step-b{padding:13px 13px 14px}
+  .spp .spp-step h3{font-size:15px}
+  .spp .spp-step p{font-size:12.5px}
+  .spp .spp-steps{gap:12px}
+  .spp .spp-rev-img{height:150px}
+  .spp .spp-vs{padding:8px}
+  .spp .spp-vs-col{padding:16px 8px 16px}
+  .spp .spp-vs-im{width:76px;height:76px}
+  .spp .spp-vs-t{font-size:11.5px}
+  .spp .spp-vs-r{min-height:104px;padding:12px 2px}
+  .spp .spp-safe{grid-template-columns:1fr}
+  .spp .spp-clock div{width:68px}
+  .spp .spp-yield{flex-direction:column;text-align:center}
+  .spp-sticky{gap:10px;padding:9px 12px}
+  .spp-sticky .spp-s-info b{font-size:11.5px}
+  .spp-sticky button{padding:13px 16px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .spp *,.spp *::before,.spp *::after{animation:none!important;transition:none!important}
+  .spp .spp-rv{opacity:1;transform:none}
+  .spp .spp-pb i{transform:scaleX(var(--w))}
+}
+</style>
+
+<div class="spp">
+
+  <!-- ===== 1. Barra superior ===== -->
+  <div class="spp-top">
+    <div class="spp-top-in">
+      <span>🚚 <b>Envío GRATIS</b> a toda Colombia</span>
+      <span>💵 <b>Pagas al recibir</b>, sin tarjeta</span>
+      <span>🛡️ <b>Garantía de 30 días</b></span>
+      <span class="spp-dup">🚚 <b>Envío GRATIS</b> a toda Colombia</span>
+      <span class="spp-dup">💵 <b>Pagas al recibir</b>, sin tarjeta</span>
+      <span class="spp-dup">🛡️ <b>Garantía de 30 días</b></span>
+    </div>
+  </div>
+
+  <!-- ===== 2. Hero ===== -->
+  <section class="spp-hero">
+    <div class="spp-wrap spp-hgrid">
+
+      <div class="spp-ha-img">
+        <div class="spp-main">
+          <!-- REEMPLAZAR: foto principal del frasco P+ (cuadrada 1000x1000) -->
+          <img id="spp-mainimg" src="https://placehold.co/1000x1000/1F3A2B/E3C68E?text=FOTO+PRINCIPAL+P+" alt="SmartPets P+ Baño seco + Antipulgas 250 ml">
+          <span class="spp-tag t1">−38% HOY</span>
+          <span class="spp-tag t2">🐶 Perros y 🐱 gatos</span>
+        </div>
+      </div>
+
+      <div class="spp-ha-head">
+        <div class="spp-brand">Smart<b>Pets</b> · P+</div>
+        <h1>Huele a limpio y sin pulgas… <span class="spp-hl">sin meterlo a la ducha</span></h1>
+        <div class="spp-stars"><span class="spp-st">★★★★★</span> 4,8/5 · +3.100 mascotas felices</div>
+      </div>
+
+      <div class="spp-ha-buy">
+        <div class="spp-price">
+          <span class="spp-now">$49.900</span>
+          <span class="spp-was">$79.900</span>
+          <span class="spp-off">AHORRAS $30.000</span>
+        </div>
+        <button class="spp-cta" data-spp-buy>Lo quiero · pago al recibir<small>Envío gratis · llega en 2 a 5 días hábiles</small></button>
+        <div class="spp-trust"><span>✔ Sin tarjeta</span><span>✔ Garantía 30 días</span><span>✔ Guía por WhatsApp</span></div>
+      </div>
+
+      <div class="spp-ha-thumbs">
+        <div class="spp-thumbs" id="spp-thumbs">
+          <!-- REEMPLAZAR: miniaturas de la galería (cuadradas). La 1 es la misma foto principal -->
+          <button class="spp-on" data-src="https://placehold.co/1000x1000/1F3A2B/E3C68E?text=FOTO+PRINCIPAL+P+" aria-label="Foto 1"><img src="https://placehold.co/1000x1000/1F3A2B/E3C68E?text=FOTO+PRINCIPAL+P+" alt=""></button>
+          <button data-src="https://placehold.co/1000x1000/142A1E/E3C68E?text=GALERIA+2+ETIQUETA" aria-label="Foto 2"><img src="https://placehold.co/1000x1000/142A1E/E3C68E?text=GALERIA+2+ETIQUETA" alt=""></button>
+          <button data-src="https://placehold.co/1000x1000/1F3A2B/E3C68E?text=GALERIA+3+EN+USO" aria-label="Foto 3"><img src="https://placehold.co/1000x1000/1F3A2B/E3C68E?text=GALERIA+3+EN+USO" alt=""></button>
+          <button data-src="https://placehold.co/1000x1000/142A1E/E3C68E?text=GALERIA+4+RESULTADO" aria-label="Foto 4"><img src="https://placehold.co/1000x1000/142A1E/E3C68E?text=GALERIA+4+RESULTADO" alt=""></button>
+          <button data-src="https://placehold.co/1000x1000/1F3A2B/E3C68E?text=GALERIA+5+CON+GATO" aria-label="Foto 5"><img src="https://placehold.co/1000x1000/1F3A2B/E3C68E?text=GALERIA+5+CON+GATO" alt=""></button>
+        </div>
+      </div>
+
+      <div class="spp-ha-rest">
+        <ul class="spp-bul">
+          <li><span><b>Quita el olor a perro en 5 minutos</b>, sin agua, sin toallas y sin secador.</span></li>
+          <li><span><b>Ayuda a repeler pulgas</b> mientras lo limpias: dos cuidados en un solo rociado.</span></li>
+          <li><span><b>Sin el drama del baño:</b> ideal para perros y gatos que le tienen pánico al agua.</span></li>
+          <li><span><b>Deja el pelo suave y con aroma fresco</b> por días, listo para subirse al sofá.</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 3. Sellos ===== -->
+  <div class="spp-seals">
+    <div class="spp-wrap spp-seal-row">
+      <div class="spp-seal"><svg viewBox="0 0 48 48" fill="none" stroke="#1F3A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c-6 8-12 14-12 21a12 12 0 0024 0c0-7-6-13-12-21z"/><path d="M8 8l32 32" stroke="#C9A15F"/></svg><b>Sin agua</b><span>No necesita enjuague</span></div>
+      <div class="spp-seal"><svg viewBox="0 0 48 48" fill="none" stroke="#1F3A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 4" stroke="#C9A15F"/></svg><b>Listo en 5 min</b><span>Rocía, masajea, cepilla</span></div>
+      <div class="spp-seal"><svg viewBox="0 0 48 48" fill="none" stroke="#1F3A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-7 17-15 21-8-4-15-11-15-21V11z"/><path d="M17 24l5 5 9-10" stroke="#C9A15F"/></svg><b>Ayuda a repeler pulgas</b><span>Uso externo</span></div>
+      <div class="spp-seal"><svg viewBox="0 0 48 48" fill="none" stroke="#1F3A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38C10 20 22 9 40 8c0 18-11 30-28 30z"/><path d="M10 38L26 22" stroke="#C9A15F"/></svg><b>Aroma fresco</b><span>Dura varios días</span></div>
+      <div class="spp-seal"><svg viewBox="0 0 48 48" fill="none" stroke="#1F3A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="14" width="26" height="18" rx="2"/><path d="M30 20h8l6 6v6H30z"/><circle cx="13" cy="35" r="4" stroke="#C9A15F"/><circle cx="36" cy="35" r="4" stroke="#C9A15F"/></svg><b>Pago contra entrega</b><span>Envío gratis</span></div>
+    </div>
+  </div>
+
+  <!-- ===== Marquee ===== -->
+  <div class="spp-mq" aria-hidden="true">
+    <div class="spp-mq-track">
+      <span>Sin agua</span><span>Sin estrés</span><span>Sin olor a perro</span><span>Ayuda a repeler pulgas</span><span>Perros y gatos</span><span>Aroma fresco</span><span>Pagas al recibir</span>
+      <span>Sin agua</span><span>Sin estrés</span><span>Sin olor a perro</span><span>Ayuda a repeler pulgas</span><span>Perros y gatos</span><span>Aroma fresco</span><span>Pagas al recibir</span>
+    </div>
+  </div>
+
+  <!-- ===== 4. Problema ===== -->
+  <section class="spp-dark">
+    <div class="spp-wrap">
+      <div class="spp-c spp-rv">
+        <div class="spp-kick">¿Te suena familiar?</div>
+        <h2>Lo quieres en el sofá… <span class="spp-hl">pero no con ese olor</span></h2>
+        <p class="spp-lead">Bañarlo cada semana es una batalla, y a los tres días el olor vuelve. Mientras tanto, se rasca y tú empiezas a revisar la cama.</p>
+      </div>
+      <div class="spp-pgrid">
+        <div class="spp-pcard spp-rv">
+          <!-- REEMPLAZAR: perro echado en el sofá, dueño tapándose la nariz o abriendo ventana (vertical 3:4) -->
+          <img src="https://placehold.co/600x800/142A1E/E3C68E?text=PROBLEMA+1+OLOR+SOFA" alt="">
+          <i>Olor</i>
+          <div><b>El sofá huele a perro</b><span>Y te da pena cuando llegan visitas.</span></div>
+        </div>
+        <div class="spp-pcard spp-rv">
+          <!-- REEMPLAZAR: perro rascándose con la pata trasera (vertical 3:4) -->
+          <img src="https://placehold.co/600x800/142A1E/E3C68E?text=PROBLEMA+2+SE+RASCA" alt="">
+          <i>Pulgas</i>
+          <div><b>Se rasca sin parar</b><span>Y no lo deja dormir, ni a ti tampoco.</span></div>
+        </div>
+        <div class="spp-pcard spp-rv">
+          <!-- REEMPLAZAR: perro o gato mojado huyendo del baño, baño encharcado (vertical 3:4) -->
+          <img src="https://placehold.co/600x800/142A1E/E3C68E?text=PROBLEMA+3+BANO" alt="">
+          <i>Estrés</i>
+          <div><b>El baño es una batalla</b><span>Agua por todo lado, rasguños y 45 minutos perdidos.</span></div>
+        </div>
+        <div class="spp-pcard spp-rv">
+          <!-- REEMPLAZAR: mascota durmiendo en la cama del dueño, sábanas (vertical 3:4) -->
+          <img src="https://placehold.co/600x800/142A1E/E3C68E?text=PROBLEMA+4+CAMA" alt="">
+          <i>Tu casa</i>
+          <div><b>Duerme en tu cama</b><span>Lo que trae en el pelo termina en tus sábanas.</span></div>
+        </div>
+      </div>
+      <p class="spp-pnote spp-rv">Y no puedes bañarlo todos los días: <b>el exceso de baño reseca su piel</b> y el olor vuelve más rápido. Lo que necesitas es limpiarlo <b>entre baños</b>, sin agua.</p>
+    </div>
+  </section>
+
+  <!-- ===== 5. Mecanismo (protagonista: antes/después) ===== -->
+  <section class="spp-dark" style="padding-top:10px">
+    <div class="spp-wrap">
+      <div class="spp-c spp-rv">
+        <div class="spp-kick">Así funciona P+</div>
+        <h2>Un rociado, <span class="spp-hl">tres cuidados</span> al mismo tiempo</h2>
+        <p class="spp-lead">Arrastra la barra y mira la diferencia en el pelaje después de una sola aplicación.</p>
+      </div>
+      <div class="spp-mgrid">
+        <div class="spp-rv">
+          <div class="spp-ba" id="spp-ba">
+            <!-- REEMPLAZAR: ANTES — pelaje opaco/enredado, misma mascota y mismo encuadre (horizontal 4:3) -->
+            <img src="https://placehold.co/1200x900/5E5A50/EDE5D6?text=ANTES+pelo+opaco" alt="Antes de usar P+">
+            <!-- REEMPLAZAR: DESPUÉS — mismo pelaje, suelto y con brillo (horizontal 4:3) -->
+            <img class="spp-after" src="https://placehold.co/1200x900/C9A15F/142A1E?text=DESPUES+con+P+" alt="Después de usar P+">
+            <span class="spp-ba-t l">ANTES</span>
+            <span class="spp-ba-t r">CON P+</span>
+            <div class="spp-ba-h"></div>
+          </div>
+          <div class="spp-ba-cap">Resultado individual tras una aplicación. Puede variar según el tipo de pelo.</div>
+        </div>
+        <div class="spp-acts">
+          <div class="spp-act spp-rv">
+            <div class="spp-act-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l8-8"/><path d="M14 4l6 6-5 5-6-6z"/></svg></div>
+            <div><h3>Limpia sin enjuague</h3><p>Afloja la grasa y el polvo del pelo; con el cepillado se van. No hay que mojarlo ni secarlo.</p></div>
+          </div>
+          <div class="spp-act spp-rv">
+            <div class="spp-act-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c0-6 4-10 16-12-1 12-6 16-12 16"/><path d="M4 20l8-8"/></svg></div>
+            <div><h3>Desodoriza, no disfraza</h3><p>Ataca el olor a perro en el pelo en vez de taparlo con perfume, y deja un aroma fresco por días.</p></div>
+          </div>
+          <div class="spp-act spp-rv">
+            <div class="spp-act-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div><h3>Ayuda a repeler pulgas</h3><p>Su fórmula antipulgas deja el pelaje menos atractivo para las pulgas que se suben en el parque o en la calle.</p></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:38px" class="spp-rv">
+        <button class="spp-cta" data-spp-buy>Quiero P+ para mi mascota<small>$49.900 · pagas al recibir</small></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. Cómo se usa + barras ===== -->
+  <section>
+    <div class="spp-wrap">
+      <div class="spp-c spp-rv">
+        <div class="spp-kick">Modo de uso</div>
+        <h2>De “huele a perro” a <span class="spp-hl">“¿lo bañaste?”</span> en 3 pasos</h2>
+      </div>
+      <div class="spp-steps">
+        <div class="spp-step spp-rv">
+          <!-- REEMPLAZAR: mano rociando P+ a 15 cm del lomo del perro (horizontal 4:3) -->
+          <div class="spp-step-img"><img src="https://placehold.co/800x600/E7EEE5/1F3A2B?text=PASO+1+ROCIA" alt=""><i>1</i></div>
+          <div class="spp-step-b"><h3>Rocía</h3><p>A unos 15 cm, a contrapelo, por el lomo, el pecho y las patas. Evita ojos, nariz y boca.</p></div>
+        </div>
+        <div class="spp-step spp-rv">
+          <!-- REEMPLAZAR: manos masajeando el pelaje (horizontal 4:3) -->
+          <div class="spp-step-img"><img src="https://placehold.co/800x600/E7EEE5/1F3A2B?text=PASO+2+MASAJEA" alt=""><i>2</i></div>
+          <div class="spp-step-b"><h3>Masajea</h3><p>Con las manos, hasta que llegue a la base del pelo. A la mayoría de las mascotas les encanta.</p></div>
+        </div>
+        <div class="spp-step spp-rv">
+          <!-- REEMPLAZAR: cepillado final, pelo brillante (horizontal 4:3) -->
+          <div class="spp-step-img"><img src="https://placehold.co/800x600/E7EEE5/1F3A2B?text=PASO+3+CEPILLA" alt=""><i>3</i></div>
+          <div class="spp-step-b"><h3>Cepilla y listo</h3><p>Retira la suciedad suelta. Sin secador, sin esperar: puede volver al sofá de una vez.</p></div>
+        </div>
+      </div>
+
+      <div class="spp-race spp-rv">
+        <h3>Cuánto tiempo te toma dejarlo limpio</h3>
+        <div class="spp-rrow">
+          <div class="spp-rlab">Baño con agua y shampoo <span>≈ 45 min</span></div>
+          <div class="spp-pb bad" style="--w:1"><i></i></div>
+        </div>
+        <div class="spp-rrow">
+          <div class="spp-rlab">Baño seco SmartPets P+ <span>≈ 5 min</span></div>
+          <div class="spp-pb good" style="--w:.11"><i></i></div>
+        </div>
+        <div class="spp-stats">
+          <div><b><span data-spp-n="40">0</span> min</b><span>que te ahorras cada vez</span></div>
+          <div><b><span data-spp-n="0">0</span> L</b><span>de agua</span></div>
+          <div><b><span data-spp-n="2">0</span> en 1</b><span>baño seco + antipulgas</span></div>
+        </div>
+      </div>
+      <button class="spp-cta spp-rv" data-spp-buy>Quiero ahorrarme el baño<small>Envío gratis · pago contra entrega</small></button>
+    </div>
+  </section>
+
+  <!-- ===== 7. Videos ===== -->
+  <section class="spp-alt">
+    <div class="spp-wrap">
+      <div class="spp-c spp-rv">
+        <div class="spp-kick">Míralo en acción</div>
+        <h2>Clientes reales, <span class="spp-hl">mascotas reales</span></h2>
+        <p class="spp-lead">Toca un video para activar el sonido.</p>
+      </div>
+      <div class="spp-vrow">
+        <!-- REEMPLAZAR: video vertical 9:16 (.mp4) + portada. Si no hay video, se ve solo la portada -->
+        <div class="spp-vid spp-media" data-src=""><img src="https://placehold.co/450x800/142A1E/E3C68E?text=VIDEO+1" alt=""><span class="spp-snd">🔇 Toca</span><div class="spp-cap">Golden de 32 kg: rociado y cepillado en 5 minutos</div></div>
+        <div class="spp-vid spp-media" data-src=""><img src="https://placehold.co/450x800/1F3A2B/E3C68E?text=VIDEO+2" alt=""><span class="spp-snd">🔇 Toca</span><div class="spp-cap">Gata que odia el agua, tranquila durante el masaje</div></div>
+        <div class="spp-vid spp-media" data-src=""><img src="https://placehold.co/450x800/142A1E/E3C68E?text=VIDEO+3" alt=""><span class="spp-snd">🔇 Toca</span><div class="spp-cap">Después del parque y antes de subirse a la cama</div></div>
+        <div class="spp-vid spp-media" data-src=""><img src="https://placehold.co/450x800/1F3A2B/E3C68E?text=VIDEO+4" alt=""><span class="spp-snd">🔇 Toca</span><div class="spp-cap">Shih tzu de pelo largo: cómo se ve al cepillarlo</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. Dosis por peso ===== -->
+  <section>
+    <div class="spp-wrap">
+      <div class="spp-c spp-rv">
+        <div class="spp-kick">Guía por tamaño</div>
+        <h2>¿Cuánto P+ necesita <span class="spp-hl">tu mascota</span>?</h2>
+        <p class="spp-lead">Úsalo 1 o 2 veces por semana, entre baños. Ajusta según el largo del pelo.</p>
+      </div>
+      <div class="spp-dose">
+        <div class="spp-dcard spp-rv">
+          <svg viewBox="0 0 64 48" fill="currentColor"><ellipse cx="32" cy="36" rx="12" ry="9"/><circle cx="18" cy="20" r="5"/><circle cx="28" cy="13" r="5"/><circle cx="38" cy="13" r="5"/><circle cx="48" cy="20" r="5"/></svg>
+          <h3>Gatos y mini</h3><div class="kg">hasta 5 kg</div>
+          <div class="n">10–15<small>rociados</small></div>
+        </div>
+        <div class="spp-dcard spp-rv">
+          <svg viewBox="0 0 64 48" fill="currentColor" style="height:50px"><ellipse cx="32" cy="34" rx="13" ry="10"/><circle cx="17" cy="18" r="5.5"/><circle cx="27" cy="10" r="5.5"/><circle cx="38" cy="10" r="5.5"/><circle cx="48" cy="18" r="5.5"/></svg>
+          <h3>Pequeño</h3><div class="kg">5 a 12 kg</div>
+          <div class="n">15–25<small>rociados</small></div>
+        </div>
+        <div class="spp-dcard spp-rv">
+          <svg viewBox="0 0 64 48" fill="currentColor" style="height:54px"><ellipse cx="32" cy="33" rx="14" ry="11"/><circle cx="16" cy="17" r="6"/><circle cx="27" cy="8" r="6"/><circle cx="38" cy="8" r="6"/><circle cx="49" cy="17" r="6"/></svg>
+          <h3>Mediano</h3><div class="kg">12 a 25 kg</div>
+          <div class="n">25–35<small>rociados</small></div>
+        </div>
+        <div class="spp-dcard spp-rv">
+          <svg viewBox="0 0 64 48" fill="currentColor" style="height:58px"><ellipse cx="32" cy="33" rx="15" ry="12"/><circle cx="15" cy="16" r="6.5"/><circle cx="26" cy="7" r="6.5"/><circle cx="39" cy="7" r="6.5"/><circle cx="50" cy="16" r="6.5"/></svg>
+          <h3>Grande</h3><div class="kg">más de 25 kg</div>
+          <div class="n">35–50<small>rociados</small></div>
+        </div>
+      </div>
+      <div class="spp-yield spp-rv">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#1F3A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="16" height="25" rx="5"/><path d="M15 12V7h10v5M20 7V3h6" /><path d="M16 24h8" stroke="#C9A15F"/></svg>
+        <div><b>Un frasco de 250 ml rinde aprox. 1 mes de uso</b> para un perro mediano usado dos veces por semana. Si tienes un perro grande o varias mascotas, el paquete de 2 o 3 te sale mucho más barato.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 9. Para qué mascotas ===== -->
+  <section class="spp-alt">
+    <div class="spp-wrap">
+      <div class="spp-c spp-rv">
+        <div class="spp-kick">Para toda la familia peluda</div>
+        <h2>Funciona con <span class="spp-hl">todo tipo de pelo</span></h2>
+      </div>
+      <div class="spp-pets">
+        <div class="spp-pet spp-rv">
+          <!-- REEMPLAZAR: perro de pelo corto (pitbull, beagle, labrador). Cuadrada -->
+          <div class="spp-pet-img"><img src="https://placehold.co/600x600/E7EEE5/1F3A2B?text=PELO+CORTO" alt=""></div>
+          <div class="b"><h3>Pelo corto</h3><p>Labrador, beagle, pitbull, criollo. Seca en segundos.</p></div>
+        </div>
+        <div class="spp-pet spp-rv">
+          <!-- REEMPLAZAR: perro de pelo largo (golden, shih tzu, husky). Cuadrada -->
+          <div class="spp-pet-img"><img src="https://placehold.co/600x600/E7EEE5/1F3A2B?text=PELO+LARGO" alt=""></div>
+          <div class="b"><h3>Pelo largo</h3><p>Golden, shih tzu, husky. Rocía por capas y cepilla.</p></div>
+        </div>
+        <div class="spp-pet spp-rv">
+          <!-- REEMPLAZAR: perro de pelo rizado (poodle, french poodle, schnauzer). Cuadrada -->
+          <div class="spp-pet-img"><img src="https://placehold.co/600x600/E7EEE5/1F3A2B?text=PELO+RIZADO" alt=""></div>
+          <div class="b"><h3>Rizado o lanudo</h3><p>Poodle, schnauzer, bichón. Ayuda a desenredar.</p></div>
+        </div>
+        <div class="spp-pet spp-rv">
+          <!-- REEMPLAZAR: gato recibiendo cepillado. Cuadrada -->
+          <div class="spp-pet-img"><img src="https://placehold.co/600x600/E7EEE5/1F3A2B?text=GATO" alt=""></div>
+          <div class="b"><h3>Gatos</h3><p>Rocía sobre la mano o el cepillo y pásalo; nada de agua.</p></div>
+        </div>
+      </div>
+      <p class="spp-pup spp-rv"><b>Cachorros y gatitos:</b> desde las 12 semanas. Si es más pequeño, está en gestación o tiene la piel irritada, consulta antes a tu veterinario.</p>
+      <button class="spp-cta spp-rv" data-spp-go>Ver precios y paquetes<small>Hasta 52% de descuento llevando 3</small></button>
+    </div>
+  </section>
+
+  <!-- ===== 10. Paquetes ===== -->
+  <section id="spp-packs">
+    <div class="spp-wrap">
+      <div class="spp-c spp-rv">
+        <div class="spp-kick">Oferta de lanzamiento</div>
+        <h2>Elige tu paquete y <span class="spp-hl">paga al recibir</span></h2>
+        <p class="spp-lead">Envío gratis en todos los paquetes. El 2x es el favorito de quienes tienen un perro grande o dos mascotas.</p>
+      </div>
+      <div class="spp-packs">
+        <div class="spp-pack spp-rv" data-spp-pack="1">
+          <!-- REEMPLAZAR: 1 frasco P+ (cuadrada) -->
+          <div class="spp-pack-img"><img src="https://placehold.co/800x800/E7EEE5/1F3A2B?text=1+FRASCO" alt=""></div>
+          <h3>1 frasco</h3>
+          <div class="sub">Para probar · ≈ 1 mes</div>
+          <div class="was">$79.900</div>
+          <div class="now">$49.900</div>
+          <div class="per">$49.900 por frasco</div>
+          <span class="save">Ahorras $30.000 (−38%)</span>
+          <ul><li>Envío gratis</li><li>Pago contra entrega</li></ul>
+          <button class="spp-cta" data-spp-buy>Pedir 1 frasco</button>
+        </div>
+        <div class="spp-pack spp-best spp-sel spp-rv" data-spp-pack="2">
+          <span class="spp-ribbon">⭐ Más vendido</span>
+          <!-- REEMPLAZAR: 2 frascos P+ juntos (cuadrada) -->
+          <div class="spp-pack-img"><img src="https://placehold.co/800x800/FFF3DA/1F3A2B?text=2+FRASCOS" alt=""></div>
+          <h3>2 frascos</h3>
+          <div class="sub">≈ 2 meses · o 2 mascotas</div>
+          <div class="was">$159.800</div>
+          <div class="now">$84.900</div>
+          <div class="per">$42.450 por frasco</div>
+          <span class="save">Ahorras $74.900 (−47%)</span>
+          <ul><li>Envío gratis</li><li>Pago contra entrega</li><li>Guía de uso por WhatsApp</li></ul>
+          <button class="spp-cta" data-spp-buy>Pedir 2 frascos</button>
+        </div>
+        <div class="spp-pack spp-rv" data-spp-pack="3">
+          <!-- REEMPLAZAR: 3 frascos P+ juntos (cuadrada) -->
+          <div class="spp-pack-img"><img src="https://placehold.co/800x800/E7EEE5/1F3A2B?text=3+FRASCOS" alt=""></div>
+          <h3>3 frascos</h3>
+          <div class="sub">≈ 3 meses · el mejor precio</div>
+          <div class="was">$239.700</div>
+          <div class="now">$114.900</div>
+          <div class="per">$38.300 por frasco</div>
+          <span class="save">Ahorras $124.800 (−52%)</span>
+          <ul><li>Envío gratis</li><li>Pago contra entrega</li><li>Guía de uso por WhatsApp</li></ul>
+          <button class="spp-cta" data-spp-buy>Pedir 3 frascos</button>
+        </div>
+      </div>
+      <div class="spp-scar spp-rv">
+        <p>Lote de lanzamiento con descuento <span>83% vendido</span></p>
+        <div class="spp-stk"><i></i></div>
+        <div class="spp-micro">Cuando se agote este lote, el precio vuelve a $79.900 por frasco.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 11. Reseñas ===== -->
+  <section class="spp-alt">
+    <div class="spp-wrap">
+      <div class="spp-c spp-rv">
+        <div class="spp-kick">Opiniones verificadas</div>
+        <h2>Lo que dicen <span class="spp-hl">sus dueños</span></h2>
+      </div>
+      <div class="spp-rsum spp-rv">
+        <div class="spp-rbig"><b>4,8</b><span class="spp-st">★★★★★</span><br><span>1.287 reseñas</span></div>
+        <div class="spp-rbars">
+          <div>5★<span class="spp-pb" style="--w:.84"><i></i></span>84%</div>
+          <div>4★<span class="spp-pb" style="--w:.12"><i></i></span>12%</div>
+          <div>3★<span class="spp-pb" style="--w:.03"><i></i></span>3%</div>
+          <div>2★<span class="spp-pb" style="--w:.01"><i></i></span>1%</div>
+          <div>1★<span class="spp-pb" style="--w:0"><i></i></span>0%</div>
+        </div>
+      </div>
+      <div class="spp-revs">
+        <div class="spp-rev spp-rv">
+          <!-- REEMPLAZAR: foto de clienta con su golden en el sofá -->
+          <div class="spp-rev-img"><img src="https://placehold.co/600x400/E7EEE5/1F3A2B?text=CLIENTE+1+GOLDEN" alt=""></div>
+          <div class="spp-rev-b">
+            <div class="spp-who"><div class="spp-av">L</div><div><b>Laura M.</b><span>Medellín · Contadora · lo usa hace 2 meses</span></div></div>
+            <span class="spp-st">★★★★★</span>
+            <p>“Mi golden se sube al sofá apenas llego del trabajo y el olor ya era vergüenza cuando venía mi mamá. Ahora lo rocío los martes y los sábados, lo cepillo cinco minutos y listo. Lo baño con agua una vez al mes.”</p>
+            <span class="spp-ver">✔ Compra verificada</span>
+          </div>
+        </div>
+        <div class="spp-rev spp-rv">
+          <!-- REEMPLAZAR: foto de gata en brazos del dueño -->
+          <div class="spp-rev-img"><img src="https://placehold.co/600x400/E7EEE5/1F3A2B?text=CLIENTE+2+GATA" alt=""></div>
+          <div class="spp-rev-b">
+            <div class="spp-who"><div class="spp-av">A</div><div><b>Andrés P.</b><span>Bogotá · Conductor · lo usa hace 6 semanas</span></div></div>
+            <span class="spp-st">★★★★★</span>
+            <p>“Bañar a Mía era terminar con los brazos rayados. Con P+ me lo echo en la mano y se lo paso como si la estuviera consintiendo. Ni se dio cuenta de que la estaba limpiando.”</p>
+            <span class="spp-ver">✔ Compra verificada</span>
+          </div>
+        </div>
+        <div class="spp-rev spp-rv">
+          <!-- REEMPLAZAR: foto de beagle en el parque -->
+          <div class="spp-rev-img"><img src="https://placehold.co/600x400/E7EEE5/1F3A2B?text=CLIENTE+3+BEAGLE" alt=""></div>
+          <div class="spp-rev-b">
+            <div class="spp-who"><div class="spp-av">C</div><div><b>Carolina R.</b><span>Cali · Enfermera · lo usa hace 3 meses</span></div></div>
+            <span class="spp-st">★★★★★</span>
+            <p>“Trabajo turnos de 12 horas y no tengo tiempo de bañar a Toby cada vez que vuelve del parque. Desde que uso P+ después de cada paseo, se rasca mucho menos. Ya pedí el paquete de 3.”</p>
+            <span class="spp-ver">✔ Compra verificada</span>
+          </div>
+        </div>
+        <div class="spp-rev spp-rv">
+          <!-- REEMPLAZAR: foto de labrador grande -->
+          <div class="spp-rev-img"><img src="https://placehold.co/600x400/E7EEE5/1F3A2B?text=CLIENTE+4+LABRADOR" alt=""></div>
+          <div class="spp-rev-b">
+            <div class="spp-who"><div class="spp-av">J</div><div><b>Jorge V.</b><span>Barranquilla · Profesor · lo usa hace 5 semanas</span></div></div>
+            <span class="spp-st">★★★★☆</span>
+            <p>“Funciona bien con el olor y el pelo le queda suave. Le quito una estrella porque en un labrador de 35 kg el frasco se va rápido: me duró tres semanas. Recomiendo pedir el de 2.”</p>
+            <span class="spp-ver">✔ Compra verificada</span>
+          </div>
+        </div>
+        <div class="spp-rev spp-rv">
+          <!-- REEMPLAZAR: foto de shih tzu recién cepillado -->
+          <div class="spp-rev-img"><img src="https://placehold.co/600x400/E7EEE5/1F3A2B?text=CLIENTE+5+SHIH+TZU" alt=""></div>
+          <div class="spp-rev-b">
+            <div class="spp-who"><div class="spp-av">V</div><div><b>Valentina G.</b><span>Bucaramanga · Diseñadora · lo usa hace 2 meses</span></div></div>
+            <span class="spp-st">★★★★★</span>
+            <p>“Kira tiene el pelo largo y con el calor se ponía grasoso. Le rocío por capas, la cepillo y le queda suelto. Entre una peluquería y otra ahora pasan casi dos meses.”</p>
+            <span class="spp-ver">✔ Compra verificada</span>
+          </div>
+        </div>
+        <div class="spp-rev spp-rv">
+          <!-- REEMPLAZAR: foto de dos perros criollos juntos -->
+          <div class="spp-rev-img"><img src="https://placehold.co/600x400/E7EEE5/1F3A2B?text=CLIENTE+6+CRIOLLOS" alt=""></div>
+          <div class="spp-rev-b">
+            <div class="spp-who"><div class="spp-av">H</div><div><b>Hernán T.</b><span>Pereira · Mecánico · lo usa hace 4 meses</span></div></div>
+            <span class="spp-st">★★★★★</span>
+            <p>“Tengo dos criollos que duermen dentro de la casa. Mi señora ya no se queja del olor en el cuarto. Lo uso los domingos con los dos y el frasco me rinde bien.”</p>
+            <span class="spp-ver">✔ Compra verificada</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 12. Comparativa ===== -->
+  <section>
+    <div class="spp-wrap">
+      <div class="spp-c spp-rv">
+        <div class="spp-kick">La diferencia</div>
+        <h2>P+ vs. bañarlo con <span class="spp-hl">agua y shampoo común</span></h2>
+      </div>
+      <div class="spp-vs spp-rv">
+        <div class="spp-vs-col win">
+          <!-- REEMPLAZAR: frasco P+ con mascota feliz (cuadrada, se recorta en círculo) -->
+          <div class="spp-vs-im"><img src="https://placehold.co/400x400/1F3A2B/E3C68E?text=P+" alt=""></div>
+          <h3>SmartPets P+</h3>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✓</div><div class="spp-vs-t">Listo en unos 5 minutos</div></div>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✓</div><div class="spp-vs-t">Sin agua, toallas ni secador</div></div>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✓</div><div class="spp-vs-t">Se siente como un masaje: cero persecuciones</div></div>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✓</div><div class="spp-vs-t">Ayuda a repeler pulgas mientras limpia</div></div>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✓</div><div class="spp-vs-t">Lo usas aunque haga frío o llueva</div></div>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✓</div><div class="spp-vs-t">Puedes usarlo entre baños sin resecar su piel</div></div>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✓</div><div class="spp-vs-t">Sirve también para gatos</div></div>
+        </div>
+        <div class="spp-vs-col lose">
+          <!-- REEMPLAZAR: perro mojado y triste en la bañera (cuadrada, sale en gris) -->
+          <div class="spp-vs-im"><img src="https://placehold.co/400x400/8A857B/FFFFFF?text=AGUA+Y+SHAMPOO" alt=""></div>
+          <h3>Agua y shampoo</h3>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✕</div><div class="spp-vs-t">40 a 60 minutos entre mojar, enjuagar y secar</div></div>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✕</div><div class="spp-vs-t">Baño encharcado y pelos en el sifón</div></div>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✕</div><div class="spp-vs-t">Se esconde, llora o te rasguña</div></div>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✕</div><div class="spp-vs-t">Un shampoo común solo lava; no repele pulgas</div></div>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✕</div><div class="spp-vs-t">Si hace frío, se queda mojado horas</div></div>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✕</div><div class="spp-vs-t">Bañarlo seguido reseca la piel y vuelve el olor</div></div>
+          <div class="spp-vs-r"><div class="spp-vs-ic">✕</div><div class="spp-vs-t">¿Bañar un gato? Buena suerte</div></div>
+        </div>
+      </div>
+      <div style="margin-top:32px" class="spp-rv">
+        <button class="spp-cta" data-spp-buy>Prefiero el baño seco<small>Desde $38.300 por frasco en el paquete de 3</small></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 13. Garantía y seguridad ===== -->
+  <section class="spp-dark">
+    <div class="spp-wrap">
+      <div class="spp-gwrap spp-rv">
+        <svg class="spp-seal-big" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="#E3C68E" stroke-width="3" stroke-dasharray="4 7"/>
+          <circle cx="100" cy="100" r="78" fill="#C9A15F"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#14261B" stroke-width="1.5"/>
+          <text x="100" y="92" text-anchor="middle" font-family="Poppins,Arial" font-weight="900" font-size="46" fill="#14261B">30</text>
+          <text x="100" y="116" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="15" fill="#14261B" letter-spacing="2">DÍAS DE</text>
+          <text x="100" y="134" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="15" fill="#14261B" letter-spacing="2">GARANTÍA</text>
+        </svg>
+        <div>
+          <div class="spp-kick">Compra sin riesgo</div>
+          <h2>Si no te convence, <span class="spp-hl">te devolvemos tu dinero</span></h2>
+          <p class="spp-lead" style="margin-left:0">Pruébalo durante 30 días. Si no notas a tu mascota más limpia y con mejor olor, escríbenos por WhatsApp y te devolvemos el 100% de lo que pagaste.</p>
+          <div class="spp-safe">
+            <div><b>Uso externo</b>Se aplica sobre el pelo, sin enjuague.</div>
+            <div><b>Evita ojos y boca</b>Para la cara, échalo en un paño.</div>
+            <div><b>Desde 12 semanas</b>Para cachorros y gatitos.</div>
+            <div><b>Piel sensible</b>Prueba primero en una zona pequeña.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 14. FAQ ===== -->
+  <section>
+    <div class="spp-wrap">
+      <div class="spp-c spp-rv">
+        <div class="spp-kick">Preguntas frecuentes</div>
+        <h2>Resolvemos tus <span class="spp-hl">dudas</span></h2>
+      </div>
+      <div class="spp-faq">
+        <details><summary>¿Cómo pago?</summary><p>Pagas en efectivo cuando el domiciliario te entrega el pedido. No necesitas tarjeta ni pagar nada por adelantado.</p></details>
+        <details><summary>¿Cuánto demora en llegar?</summary><p>Entre 2 y 5 días hábiles según tu ciudad. Te enviamos la guía por WhatsApp para que sigas tu pedido.</p></details>
+        <details><summary>¿Reemplaza por completo el baño con agua?</summary><p>Está pensado para usarlo entre baños, así espacias los baños con agua y tu mascota se mantiene limpia y con buen olor. Si llega embarrada, lo mejor sigue siendo un baño con agua.</p></details>
+        <details><summary>¿Elimina las pulgas?</summary><p>P+ ayuda a repeler las pulgas y hace el pelaje menos atractivo para ellas. Si ya hay una infestación, úsalo junto al antiparasitario que te indique tu veterinario y limpia camas y cobijas: no reemplaza la desparasitación.</p></details>
+        <details><summary>¿Lo puedo usar en mi gato?</summary><p>Sí, la fórmula es para perros y gatos. En gatos, échalo en tu mano o en el cepillo y pásalo por el pelo, lejos de la cara.</p></details>
+        <details><summary>¿Cada cuánto lo uso?</summary><p>1 o 2 veces por semana, o cuando vuelva del parque. Mira la guía por tamaño para saber cuántos rociados usar.</p></details>
+        <details><summary>¿Y si no me funciona?</summary><p>Tienes 30 días de garantía. Escríbenos por WhatsApp y te devolvemos tu dinero.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 15. Cierre ===== -->
+  <section class="spp-dark">
+    <div class="spp-wrap spp-final">
+      <div class="spp-final-img spp-rv">
+        <!-- REEMPLAZAR: frasco P+ junto a perro o gato feliz, ambiente natural (vertical 4:5) -->
+        <img src="https://placehold.co/800x1000/1F3A2B/E3C68E?text=FOTO+CIERRE+P+" alt="SmartPets P+">
+      </div>
+      <div class="spp-rv">
+        <div class="spp-kick">Última oportunidad</div>
+        <h2>Esta noche puede dormir contigo <span class="spp-hl">oliendo a limpio</span></h2>
+        <p class="spp-lead" style="margin-left:0">El precio de lanzamiento termina en:</p>
+        <div class="spp-clock" id="spp-clock">
+          <div><b data-u="h">02</b><span>Horas</span></div>
+          <div><b data-u="m">00</b><span>Min</span></div>
+          <div><b data-u="s">00</b><span>Seg</span></div>
+        </div>
+        <div class="spp-price">
+          <span class="spp-now">$49.900</span>
+          <span class="spp-was">$79.900</span>
+          <span class="spp-off">−38%</span>
+        </div>
+        <button class="spp-cta" data-spp-buy>Pedir ahora · pago al recibir<small>Envío gratis a toda Colombia</small></button>
+        <div class="spp-pay"><span>💵 Contra entrega</span><span>🚚 Envío gratis</span><span>🛡️ Garantía 30 días</span><span>💬 Soporte por WhatsApp</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="spp-legal">
+    <div class="spp-wrap">
+      <p>SmartPets P+ es un producto cosmético de higiene para mascotas, de uso externo. No es un medicamento ni reemplaza los tratamientos antiparasitarios ni la consulta veterinaria. Evita el contacto con ojos, nariz, boca y heridas abiertas. No usar en cachorros o gatitos menores de 12 semanas, ni en hembras gestantes o lactantes sin indicación veterinaria. Suspende su uso si notas irritación. Mantener fuera del alcance de los niños. Los resultados pueden variar según la mascota, el tipo de pelo y la frecuencia de uso.</p>
+    </div>
+  </div>
+
+  <!-- Releasit COD: hooks ocultos. Los botones de la landing los activan -->
+  <div class="spp-cod" id="spp-cod" aria-hidden="true">
+    <script type="text/plain" class="product-json" id="product-json{{product.id}}">{{ product | json }}</script>
+    <div class="_rsi-cod-form-is-gempage"></div>
+    <div class="_rsi-cod-form-gempages-button-hook"></div>
+    <div id="_rsi-cod-form-embed-custom-hook"></div>
+  </div>
+</div>
+
+<div class="spp-sticky" id="spp-sticky">
+  <div class="spp-s-info"><b>SmartPets P+ · Baño seco</b><span id="spp-s-price">$84.900</span><s id="spp-s-was">$159.800</s></div>
+  <button type="button" data-spp-buy>Pedir · pago al recibir</button>
+</div>
+
+<script>
+(function(){
+  var root=document.querySelector('.spp'); if(!root)return;
+  var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Galería */
+  var main=document.getElementById('spp-mainimg'), th=document.getElementById('spp-thumbs');
+  if(th)th.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    main.src=b.getAttribute('data-src');
+    th.querySelectorAll('button').forEach(function(x){x.classList.remove('spp-on')});
+    b.classList.add('spp-on');
+  });
+
+  /* Duplicar la barra superior solo en móvil (para el desplazamiento) */
+  if(window.innerWidth>560){root.querySelectorAll('.spp-dup').forEach(function(d){d.remove()})}
+
+  /* Contadores */
+  function count(el){
+    var end=parseFloat(el.getAttribute('data-spp-n')), t0=null, dur=1400;
+    if(RM||end===0){el.textContent=end;return;}
+    requestAnimationFrame(function step(t){
+      if(!t0)t0=t;
+      var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(end*e);
+      if(p<1)requestAnimationFrame(step);
+    });
+  }
+
+  /* Revelado, barras y contadores */
+  var targets=root.querySelectorAll('.spp-rv,.spp-pb,[data-spp-n],#spp-ba');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var el=e.target;
+        if(el.hasAttribute('data-spp-n'))count(el);
+        else if(el.id==='spp-ba')hint();
+        else el.classList.add('spp-on');
+        io.unobserve(el);
+      });
+    },{threshold:.15});
+    targets.forEach(function(el){io.observe(el)});
+  }else{
+    targets.forEach(function(el){el.classList.add('spp-on'); if(el.hasAttribute('data-spp-n'))el.textContent=el.getAttribute('data-spp-n');});
+  }
+
+  /* Slider antes/después */
+  var ba=document.getElementById('spp-ba'), touched=false;
+  function setBA(p){
+    p=Math.min(100,Math.max(0,p));
+    ba.querySelector('.spp-after').style.clipPath='inset(0 0 0 '+p+'%)';
+    ba.querySelector('.spp-ba-h').style.left=p+'%';
+  }
+  if(ba){
+    var drag=false;
+    function px(x){var r=ba.getBoundingClientRect();return (x-r.left)/r.width*100;}
+    ba.addEventListener('pointerdown',function(e){drag=touched=true;setBA(px(e.clientX));});
+    window.addEventListener('pointermove',function(e){if(drag)setBA(px(e.clientX));});
+    window.addEventListener('pointerup',function(){drag=false;});
+    window.addEventListener('pointercancel',function(){drag=false;});
+  }
+  function hint(){
+    if(RM||!ba)return;
+    var t0=null;
+    requestAnimationFrame(function step(t){
+      if(touched)return;
+      if(!t0)t0=t;
+      var k=(t-t0)/2200; if(k>1){setBA(50);return;}
+      setBA(50+25*Math.sin(k*Math.PI*2));
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* Videos: foto o video en la misma casilla */
+  root.querySelectorAll('.spp-media').forEach(function(m){
+    var s=(m.getAttribute('data-src')||'').trim();
+    var snd=m.querySelector('.spp-snd');
+    if(!/\.(mp4|webm|mov|m4v)(\?|$)/i.test(s)){ if(snd)snd.remove(); return; }
+    var img=m.querySelector('img');
+    var v=document.createElement('video');
+    v.src=s; v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true;
+    v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('loop','');v.setAttribute('autoplay','');
+    if(img){v.poster=img.getAttribute('src');img.remove();}
+    m.insertBefore(v,m.firstChild);
+    m.addEventListener('click',function(){
+      v.muted=!v.muted; if(snd)snd.textContent=v.muted?'🔇 Toca':'🔊 Sonido';
+      var p=v.play(); if(p&&p.catch)p.catch(function(){});
+    });
+  });
+
+  /* Paquetes */
+  var PR={1:['$49.900','$79.900'],2:['$84.900','$159.800'],3:['$114.900','$239.700']};
+  var sp=document.getElementById('spp-s-price'), sw=document.getElementById('spp-s-was');
+  root.querySelectorAll('[data-spp-pack]').forEach(function(p){
+    p.addEventListener('click',function(){
+      root.querySelectorAll('[data-spp-pack]').forEach(function(x){x.classList.remove('spp-sel')});
+      p.classList.add('spp-sel');
+      var q=p.getAttribute('data-spp-pack');
+      if(sp){sp.textContent=PR[q][0];sw.textContent=PR[q][1];}
+    });
+  });
+
+  /* Checkout contra entrega (Releasit). Si no está instalado, baja a los paquetes */
+  function goPacks(){var t=document.getElementById('spp-packs'); if(t)t.scrollIntoView({behavior:RM?'auto':'smooth'});}
+  function cod(){
+    var z=document.getElementById('spp-cod');
+    var b=z&&z.querySelector('button, a, [role="button"]');
+    if(b){b.click();return;}
+    var alt=document.querySelector('[class*="_rsi-cod-form"] button, [id*="_rsi-cod-form"] button');
+    if(alt){alt.click();return;}
+    goPacks();
+  }
+  document.querySelectorAll('[data-spp-buy]').forEach(function(b){
+    b.addEventListener('click',function(e){e.stopPropagation(); cod();});
+  });
+  root.querySelectorAll('[data-spp-go]').forEach(function(b){b.addEventListener('click',goPacks)});
+
+  /* Barra sticky */
+  var st=document.getElementById('spp-sticky');
+  if(st){
+    var onS=function(){ st.classList.toggle('spp-show', window.scrollY>600); };
+    window.addEventListener('scroll',onS,{passive:true}); onS();
+  }
+
+  /* Contador de 2 horas que no se reinicia al recargar dentro de la sesión */
+  var clk=document.getElementById('spp-clock');
+  if(clk){
+    var end;
+    try{ end=parseInt(sessionStorage.getItem('spp_end'),10); }catch(e){}
+    if(!end||end<Date.now()){ end=Date.now()+2*3600*1000; try{sessionStorage.setItem('spp_end',end)}catch(e){} }
+    var H=clk.querySelector('[data-u="h"]'),M=clk.querySelector('[data-u="m"]'),S=clk.querySelector('[data-u="s"]');
+    var pad=function(n){return (n<10?'0':'')+n};
+    var tick=function(){
+      var d=Math.max(0,end-Date.now()), s=Math.floor(d/1000);
+      H.textContent=pad(Math.floor(s/3600)); M.textContent=pad(Math.floor(s%3600/60)); S.textContent=pad(s%60);
+    };
+    tick(); setInterval(tick,1000);
+  }
+})();
+</script>
